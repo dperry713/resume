@@ -1,37 +1,46 @@
-# Dustin Perry — Résumé
+# Dustin Perry — Engineering Portfolio
 
-A responsive, accessible résumé site for software engineering and cybersecurity roles. Built as a static site with no build step or runtime dependencies.
+An interactive portfolio for software engineering and cybersecurity work. The project keeps résumé content as typed data and pairs it with an accessible Three.js systems visualization.
 
-## Site structure
+## Stack
 
-| File | Purpose |
+- React and TypeScript
+- Vite
+- Three.js with React Three Fiber and Drei
+- GSAP for a single reduced-motion-aware entrance
+- Vitest and Testing Library
+
+## Local development
+
+```sh
+npm ci
+npm run dev
+```
+
+Run the competency interaction test and production build with:
+
+```sh
+npm test
+npm run build
+```
+
+## Content and assets
+
+| Path | Purpose |
 | --- | --- |
-| `index.html` | Resume content, project portfolio, structured Person metadata, and externally hosted credential embeds |
-| `styles.css` | Design tokens, light/dark themes, responsive layout, and print stylesheet |
-| `app.js` | Theme toggle, sticky-header state, scroll-spy navigation, and print action |
-| `favicon.svg` | DP monogram favicon |
-| `Dustin_Perry_Resume.pdf` | Downloadable PDF résumé |
-| `.nojekyll` | Ensures GitHub Pages serves repository assets without Jekyll processing |
+| `src/data.ts` | Résumé skills, experience, education, credentials, and project details |
+| `src/App.tsx` | Page structure, navigation, themes, and interactions |
+| `src/SystemScene.tsx` | Lazy-loaded Three.js scene and its controls |
+| `src/CompetencyExplorer.tsx` | Accessible, interactive competency visualization |
+| `public/` | Static files served and copied into the production build |
+| `Dustin_Perry_Resume.pdf` | Source résumé PDF |
 
-## Published repository
+Keep dates, role titles, employers, education, and credential links aligned with the résumé source when updating content. The site currently lists the University of Phoenix degree as expected in 2029; the source PDF currently says 2027, so reconcile that discrepancy with the résumé owner before changing either value.
 
-This repository is `dperry713/resume`.
+The architecture summaries describe the available project material. They intentionally avoid unsupported benchmark, customer, or deployment claims.
 
-- Source: https://github.com/dperry713/resume
-- GitHub Pages URL (when Pages is enabled): https://dperry713.github.io/resume/
+## GitHub Pages
 
-To enable or verify deployment, open **Settings → Pages** and configure **Deploy from a branch**, branch `main`, folder `/ (root)`. A successful Pages deployment is required before the public URL is considered live.
+The included Actions workflow runs tests, creates a production build, and deploys `dist/` to GitHub Pages when changes reach `main` or are manually dispatched. In repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The Vite base path is configured for `dperry713.github.io/resume/`.
 
-## Editing
-
-Update the semantic sections in `index.html`. Preserve the section IDs used by the navigation and scroll-spy behavior: `skills`, `experience`, `projects`, `education`, and `credentials`.
-
-The credential section contains live Credly and Accredible embeds. Keep their badge IDs, source URLs, and embed attributes intact when editing surrounding content. These embeds are externally hosted and may be subject to the providers' availability and privacy settings.
-
-## Print and PDF
-
-Use the **Print** control or the browser's print command, then select **Save as PDF**. The print stylesheet removes navigation and interactive controls and applies a high-contrast document layout. Replace `Dustin_Perry_Resume.pdf` in the repository when publishing a refreshed PDF.
-
-## Accessibility and progressive enhancement
-
-The page includes a skip link, semantic landmarks, visible keyboard focus, responsive layouts, reduced-motion support, and theme behavior that degrades gracefully when browser storage or JavaScript is unavailable.
+The résumé PDF, favicon, and `.nojekyll` file live in `public/` so they are included in the Pages artifact.
